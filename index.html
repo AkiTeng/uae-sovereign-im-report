@@ -334,16 +334,15 @@ ul { list-style: none; }
    (1.5x different-type gutter); optional footnote sits cleanly beneath the aligned card grid. */
 .columns-matrix { top: 248px; display: flex !important; flex-direction: column; gap: 18px; }
 .cm-main { flex: 1 1 0; min-height: 0; }
-.columns-matrix .col-matrix { display: flex; flex-direction: column; gap: 36px; min-height: 0; }
-.columns-matrix .col-matrix:has(.cm-card) { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-                                            row-gap: var(--gut); }
+.columns-matrix .col-matrix { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+                              row-gap: var(--gut); min-height: 0; }
 .cm-main:has(> .goal-side) .col-matrix { padding-right: var(--gut-extra); }
-.cm-row-text { flex: 0 0 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--gut); }
+.cm-row-text { min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--gut); }
 .cm-row-text .col-top { grid-column: auto; gap: 0; }
 .cm-row-text .cm-card { padding: 32px 34px; }
 .cm-row-text h3 { font: 600 min(var(--page-title), 23px * var(--k)) var(--display); margin-bottom: 16px; }
 .cm-row-text .fit { font: 400 var(--body) var(--text); }
-.cm-row-steps { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+.cm-row-steps { min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
                 column-gap: var(--gut); }
 .cm-row-steps .cstep { position: relative; z-index: 2; padding: 32px 34px; }
 .cm-row-steps .cstep h3 { font: 600 min(var(--page-title), 23px * var(--k)) var(--display); margin-bottom: 16px; }
