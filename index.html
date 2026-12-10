@@ -624,8 +624,11 @@ body.preserve-case th, body.preserve-case .caption, body.preserve-case .attr { t
     padding: 24px 0 48px; gap: 24px;
   }
   html.deck-scroll-ready .slide-slot {
-    position: relative; overflow: hidden; border-radius: 10px;
+    position: relative; overflow: hidden; border-radius: 12px;
     box-shadow: 0 18px 48px var(--scrim-45); background: var(--black);
+  }
+  @supports (corner-shape: squircle) {
+    html.deck-scroll-ready .slide-slot { border-radius: 28px; corner-shape: squircle; }
   }
   html.deck-scroll-ready .slide-slot > .slide {
     transform-origin: 0 0; position: absolute; top: 0; left: 0;
