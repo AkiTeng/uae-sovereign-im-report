@@ -442,6 +442,8 @@ td:first-child { font-size: min(var(--page-title), 16px * var(--k)); }
           grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr);
           grid-template-rows: minmax(0, 1fr) 88px minmax(0, 1fr); align-items: stretch; }
 .pcycle-card { position: relative; z-index: 2; padding: 36px 40px; }
+.pcycle-card .pnum { font: 400 36pt var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+                     margin-bottom: 16px; color: var(--forest); }
 .pcycle-card h3 { font: 600 min(var(--page-title), 25px * var(--k)) var(--display); margin-bottom: 16px; }
 .pcycle-card .fit { font: 400 var(--body) var(--text); max-width: none; }
 .pcycle-arrow { position: relative; display: flex; align-items: center; justify-content: center; }
@@ -482,7 +484,10 @@ td:first-child { font-size: min(var(--page-title), 16px * var(--k)); }
 .pcycle-seg.seg-51 i { background: linear-gradient(to top, var(--track-5), var(--track-6)); }
 .pcycle-seg.seg-45b i { background: linear-gradient(to left, var(--track-3), var(--track-4)); }
 .pcycle-seg.seg-56 i { background: linear-gradient(to left, var(--track-4), var(--track-5)); }
-.pcycle-tracked .pcycle-up-label { left: calc(50% + 28px); }
+.pcycle.pcycle-tracked .pcycle-up-label,
+.pcycle.pcycle-9.pcycle-tracked .pcycle-up-label { position: relative; z-index: 2; left: 0; top: auto; transform: none;
+                                                   text-align: center; }
+.pcycle-seg.pcycle-up { display: flex; align-items: center; justify-content: center; }
 .pcycle-bridge-track { position: relative; z-index: 1; overflow: visible; padding: 0; }
 .pcycle-bridge-track .seg-45 { position: absolute; left: -4px; right: -4px; top: 50%; height: 22px;
                                transform: translateY(-50%);
