@@ -341,12 +341,12 @@ ul { list-style: none; }
 .cm-row-text { flex: 0 0 auto; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--gut); }
 .cm-row-text .col-top { grid-column: auto; gap: 0; }
 .cm-row-text .cm-card { padding: 32px 34px; }
-.cm-row-text h3 { font: 500 min(var(--page-title), 24px * var(--k)) var(--display); margin-bottom: 16px; }
+.cm-row-text h3 { font: 600 min(var(--page-title), 23px * var(--k)) var(--display); margin-bottom: 16px; }
 .cm-row-text .fit { font: 400 var(--body) var(--text); }
 .cm-row-steps { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
                 column-gap: var(--gut); }
 .cm-row-steps .cstep { position: relative; z-index: 2; padding: 32px 34px; }
-.cm-row-steps .cstep h3 { font: 600 min(var(--page-title), 23px * var(--k)) var(--display); margin-bottom: 14px; }
+.cm-row-steps .cstep h3 { font: 600 min(var(--page-title), 23px * var(--k)) var(--display); margin-bottom: 16px; }
 .cm-row-steps .cstep .fit { font: 400 var(--body) var(--text); max-width: none; }
 /* Thick 56px Slide-7 style gradient connecting band sitting behind the bottom step cards */
 .cm-track { display: block; position: absolute !important; z-index: 0 !important; pointer-events: none;
@@ -362,7 +362,9 @@ ul { list-style: none; }
 .cm-row-steps.cm-tracked .cstep > *:not(.cm-track) { position: relative; z-index: 2; }
 .col-steps-note { flex: none; max-width: calc(var(--three-quarters) - var(--gut-extra));
                   font: 400 min(var(--page-title), 13px * var(--k)) var(--text); opacity: .72; }
-.columns .goal.goal-tall { flex: 1 1 0; min-height: 0; margin-top: 0; padding: 36px 38px; }
+.columns .goal.goal-tall { flex: 1 1 0; min-height: 0; margin-top: 0; padding: 34px 36px; }
+.columns .goal.goal-tall .label { font: 600 min(var(--page-title), 23px * var(--k)) var(--display);
+                                  text-transform: none; letter-spacing: 0; margin-bottom: 16px; }
 .columns .goal.goal-tall .goal-text { max-width: none; font: 400 var(--body) var(--text); }
 .columns .goal.goal-tall .snote { margin-top: 14px; max-width: none; opacity: 1; font: 400 var(--body) var(--text); color: var(--white); }
 
