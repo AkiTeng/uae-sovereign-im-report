@@ -569,15 +569,16 @@ td:first-child { font-size: min(var(--page-title), 16px * var(--k)); }
 .vtl { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .vstep { position: relative; flex: 1 1 0; display: flex; align-items: flex-start; gap: 16px; min-height: 0; }
 .vstep:last-child { flex: 0 0 auto; }
-.vstep:not(:last-child)::before { content: ""; position: absolute; left: 5.5px; top: 10px; bottom: -20px; border-left: 1px solid var(--rule-35); }
-.vstep i { position: relative; z-index: 1; flex: none; width: 12px; height: 12px; border-radius: 6px;
-           background: var(--forest); margin-top: 4px; }
+.vstep:not(:last-child)::before { content: ""; position: absolute; left: 4.5px; top: 10px; bottom: -20px; border-left: 1px solid var(--rule-25); }
+.vstep i { position: relative; z-index: 1; flex: none; width: 10px; height: 10px; border-radius: 5px;
+           background: var(--photo); margin-top: 5px; }
 .vstep.hi i { background: var(--signal); }
 .vbody { flex: 1 1 0; min-width: 0; }
 .vhead { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .vyear { font: 700 min(var(--page-title), 14px * var(--k)) var(--mono); font-variant-numeric: tabular-nums; }
 .vtag { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px;
-        background: var(--signal); color: var(--forest); font: 500 12px var(--text); }
+        background: var(--canvas); color: var(--ink); font: 500 12px var(--text); }
+.vstep.hi .vtag { background: var(--signal); color: var(--forest); }
 .vtext { font: 400 min(var(--page-title), 15px * var(--k)) var(--text); }
 .dside .dtext { font: 400 min(var(--page-title), 18px * var(--k)) var(--text); max-width: var(--quarter); }
 .dside .dnotes { margin-top: auto; max-width: var(--quarter); font: 400 min(var(--page-title), 11px * var(--k)) var(--text); opacity: .8; }
