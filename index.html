@@ -9,7 +9,7 @@
   --ink: #3C3C3E; --forest: #214930; --signal: #00D959; --yellow: #FFC800;
   --deep: #093A30; --clay: #C76345; --graphite: #666666; --photo: #BEBCB6;
   --backdrop: #777777; --photo-bg: #555555; --viewer-bg: #141415;
-  --rule-25: rgba(60,60,62,.25); --rule-35: rgba(60,60,62,.35); --rule-45: rgba(60,60,62,.45);
+  --rule-25: rgba(60,60,62,.25); --rule-35: rgba(60,60,62,.35); --rule-45: rgba(60,60,62,.45); --rule-50: rgba(60,60,62,.50);
   --scrim-0: rgba(0,0,0,0); --scrim-45: rgba(0,0,0,.45); --scrim-55: rgba(0,0,0,.55); --scrim-70: rgba(0,0,0,.70);
   /* Cycle connecting track gradient (Start 01 = --paper #F4F4F3 100%, never darker than light card -> End 05->01 = 32% mist) */
   --track-0: rgba(244,244,243,1); --track-1: rgba(244,244,243,.92); --track-2: rgba(244,244,243,.84);
@@ -55,6 +55,7 @@
     --rule-25: color(display-p3 0.2353 0.2353 0.2424 / .25);
     --rule-35: color(display-p3 0.2353 0.2353 0.2424 / .35);
     --rule-45: color(display-p3 0.2353 0.2353 0.2424 / .45);
+    --rule-50: color(display-p3 0.2353 0.2353 0.2424 / .50);
     --scrim-0: color(display-p3 0 0 0 / 0);
     --scrim-45: color(display-p3 0 0 0 / .45);
     --scrim-55: color(display-p3 0 0 0 / .55);
@@ -492,15 +493,18 @@ ul { list-style: none; }
 /* Unify table intro, first column, and all body cells strictly to global body typography (14pt Regular) */
 .tablewrap > .col,
 .tablewrap-inner > .col { font: 400 var(--body) var(--text); }
-.tablewrap .table-card { padding: 72px 84px; display: block; }
-.tablewrap .table-card:has(tbody tr:nth-child(5)) { padding: 36px 42px; }
-.tablewrap-side.withintro > .table-card { grid-column: span 6; padding: 52px 52px; }
+/* Plain tables use compact 36px 42px padding (-0.5x); tables with gray cell/row/col highlights keep generous 72px 84px inset */
+.tablewrap .table-card { padding: 36px 42px; display: block; }
+.tablewrap .table-card.has-hi { padding: 72px 84px; }
+.tablewrap .table-card.has-hi:has(tbody tr:nth-child(5)) { padding: 36px 42px; }
+.tablewrap-side.withintro > .table-card { grid-column: span 6; padding: 36px 42px; }
+.tablewrap-side.withintro > .table-card.has-hi { padding: 52px 52px; }
 .tablewrap-side > .table-side-cards { grid-column: span 3; display: flex; flex-direction: column; gap: var(--gut); min-height: 0; }
 .tablewrap-side .dkpi { padding: 28px 34px; display: flex; flex-direction: column; justify-content: space-between; }
 .tablewrap td > div { max-width: var(--quarter); }
 table { position: relative; z-index: 0; width: 100%; border-collapse: collapse; table-layout: fixed; }
 th { position: relative; text-align: left; font: 400 var(--body) var(--text); text-transform: uppercase; padding: 0 28px 18px 0; }
-td { position: relative; border-top: .66pt solid var(--ink); padding: 22px 28px 24px 0; vertical-align: top;
+td { position: relative; border-top: .66pt solid var(--rule-50); padding: 22px 28px 24px 0; vertical-align: top;
      font: 400 var(--body) var(--text); }
 tbody tr:first-child td { border-top: 2pt solid var(--ink); }
 .tablewrap .card:has(tbody tr:nth-child(5)) td { padding: 14px 24px 16px 0; }
