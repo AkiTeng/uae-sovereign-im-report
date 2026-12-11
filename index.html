@@ -13,10 +13,8 @@
   /* Cycle connecting track gradient (Start 01 = --paper #F4F4F3 100%, never darker than light card -> End 05->01 = 32% mist) */
   --track-0: rgba(244,244,243,1); --track-1: rgba(244,244,243,.92); --track-2: rgba(244,244,243,.84);
   --track-3: rgba(244,244,243,.74); --track-4: rgba(244,244,243,.62); --track-5: rgba(244,244,243,.48); --track-6: rgba(244,244,243,.32);
-  /* Linear track gradient on warm-gray --canvas behind white cards (Start = 92% white -> End = 22% white) */
+  /* Linear white-fade track gradient linking white (#FFFFFF) cards/subcards on --canvas or inside --paper */
   --wtrack-0: rgba(255,255,255,.92); --wtrack-1: rgba(255,255,255,.70); --wtrack-2: rgba(255,255,255,.54); --wtrack-3: rgba(255,255,255,.36); --wtrack-4: rgba(255,255,255,.22);
-  /* Subtle warm-stone track gradient inside --paper (#F4F4F3) cards linking pure-white inner flow nodes */
-  --ctrack-0: rgba(217,216,212,.68); --ctrack-1: rgba(217,216,212,.44); --ctrack-2: rgba(217,216,212,.24); --ctrack-3: rgba(217,216,212,.12);
   /* Opaque forest-tint inner flow subcards & fading gradient track inside dark-green --forest cards */
   --forest-tint: #40624D;
   --ftrack-0: rgba(64,98,77,.92); --ftrack-1: rgba(64,98,77,.72); --ftrack-2: rgba(64,98,77,.52); --ftrack-3: rgba(64,98,77,.32);
@@ -76,10 +74,6 @@
     --wtrack-2: color(display-p3 1 1 1 / .54);
     --wtrack-3: color(display-p3 1 1 1 / .36);
     --wtrack-4: color(display-p3 1 1 1 / .22);
-    --ctrack-0: color(display-p3 0.8503 0.8472 0.8329 / .68);
-    --ctrack-1: color(display-p3 0.8503 0.8472 0.8329 / .44);
-    --ctrack-2: color(display-p3 0.8503 0.8472 0.8329 / .24);
-    --ctrack-3: color(display-p3 0.8503 0.8472 0.8329 / .12);
     --forest-tint: color(display-p3 0.2856 0.3830 0.3089);
     --ftrack-0: color(display-p3 0.2856 0.3830 0.3089 / .92);
     --ftrack-1: color(display-p3 0.2856 0.3830 0.3089 / .72);
@@ -448,9 +442,10 @@ ul { list-style: none; }
 .col-flow-conn { position: relative; z-index: 1; height: 22px; flex: none; }
 .col-flow-conn i { position: absolute; top: -4px; bottom: -4px; left: 50%; width: 56px;
                    transform: translateX(-50%); pointer-events: none; }
-.col-flow-conn i.cf-seg-1 { background: linear-gradient(to bottom, var(--ctrack-0), var(--ctrack-1)); }
-.col-flow-conn i.cf-seg-2 { background: linear-gradient(to bottom, var(--ctrack-1), var(--ctrack-2)); }
-.col-flow-conn i.cf-seg-3 { background: linear-gradient(to bottom, var(--ctrack-2), var(--ctrack-3)); }
+/* Connecting tracks always inherit the exact base color of the connected items and fade in alpha */
+.col-flow-conn i.cf-seg-1 { background: linear-gradient(to bottom, var(--wtrack-0), var(--wtrack-1)); }
+.col-flow-conn i.cf-seg-2 { background: linear-gradient(to bottom, var(--wtrack-1), var(--wtrack-3)); }
+.col-flow-conn i.cf-seg-3 { background: linear-gradient(to bottom, var(--wtrack-3), var(--wtrack-4)); }
 .col-card.white .col-flow-conn i.cf-seg-1 { background: linear-gradient(to bottom, var(--track-0), var(--track-2)); }
 .col-card.white .col-flow-conn i.cf-seg-2 { background: linear-gradient(to bottom, var(--track-2), var(--track-4)); }
 .col-card.white .col-flow-conn i.cf-seg-3 { background: linear-gradient(to bottom, var(--track-4), var(--track-6)); }
@@ -812,9 +807,9 @@ td.cell-hi:last-child::before { right: -12px; }
 .layer-subgrid.is-connected .layer-subcard > *:not(.lsub-track) { position: relative; z-index: 2; }
 .lsub-track { display: block; position: absolute !important; z-index: 0 !important; pointer-events: none;
               left: -32px; width: 36px; top: 50%; height: 42px; transform: translateY(-50%); }
-.lsub-track-1 { background: linear-gradient(to right, var(--ctrack-0), var(--ctrack-1)); }
-.lsub-track-2 { background: linear-gradient(to right, var(--ctrack-1), var(--ctrack-2)); }
-.lsub-track-3 { background: linear-gradient(to right, var(--ctrack-2), var(--ctrack-3)); }
+.lsub-track-1 { background: linear-gradient(to right, var(--wtrack-0), var(--wtrack-1)); }
+.lsub-track-2 { background: linear-gradient(to right, var(--wtrack-1), var(--wtrack-3)); }
+.lsub-track-3 { background: linear-gradient(to right, var(--wtrack-3), var(--wtrack-4)); }
 .layer-card.white .lsub-track-1 { background: linear-gradient(to right, var(--track-0), var(--track-2)); }
 .layer-card.white .lsub-track-2 { background: linear-gradient(to right, var(--track-2), var(--track-4)); }
 .layer-card.white .lsub-track-3 { background: linear-gradient(to right, var(--track-4), var(--track-6)); }
