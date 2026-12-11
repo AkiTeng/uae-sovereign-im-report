@@ -1154,6 +1154,12 @@ body.preserve-case th, body.preserve-case .caption, body.preserve-case .attr { t
         var diff = Math.max.apply(null, hs) - Math.min.apply(null, hs);
         if (diff > 2) out.push({slide: index + 1, el: 'columns-boxed', diff_px: diff,
                                 detail: 'unequal boxed column heights (' + hs.join('/') + 'px)'});
+        if (cb.classList.contains('columns-ncol') || cb.classList.contains('columns-goal-side')) {
+          var ws = peers.map(function(c){ return Math.round(c.getBoundingClientRect().width); });
+          var wd = Math.max.apply(null, ws) - Math.min.apply(null, ws);
+          if (wd > 2) out.push({slide: index + 1, el: 'columns-boxed', diff_px: wd,
+                                detail: 'unequal boxed column widths (' + ws.join('/') + 'px)'});
+        }
       }
     });
     slide.querySelectorAll('.process-side-equal').forEach(function(ps) {
